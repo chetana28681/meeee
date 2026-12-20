@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practical Code Copy</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:Arial,sans-serif;min-height:100vh;padding:35px 18px}
+main{max-width:850px;margin:auto}
+h1{text-align:center;font-size:28px;margin:8px 0 10px}
+.sub{text-align:center;color:#999;margin:0 0 30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:13px}
+button{background:#111;color:#fff;border:1px solid #444;border-radius:9px;padding:20px 12px;font-size:20px;font-weight:bold;cursor:pointer;transition:.15s}
+button:hover{background:#222;border-color:#fff}
+button:active{transform:scale(.97)}
+#status{text-align:center;color:#aaa;min-height:24px;margin-top:24px;font-size:14px}
+.note{text-align:center;color:#666;font-size:12px;margin-top:30px}
+</style>
+</head>
+<body>
+<main>
+<h1>Practical Codes</h1>
+<p class="sub">Click a number to copy Q1 and Q2 together.</p>
+<div class="grid" id="buttons"></div>
+<div id="status" aria-live="polite"></div>
+<p class="note">Each number copies both question codes in one go.</p>
+</main>
+<script>
+const codes = {
+1: `Q1
+<html>
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"><\/script>
+</head>
+<body ng-app="" ng-init="a=10; b=20">
+<h3>Addition of Two Numbers</h3>
+Number 1: <input type="number" ng-model="a"><br><br>
+Number 2: <input type="number" ng-model="b"><br><br>
+<button ng-click="show=true" ng-disabled="a==null || b==null">Add</button>
+<h3 ng-show="show">Result: {{a+b}}</h3>
+</body>
+</html>
+
+Q2
+const fs = require('fs').promises;
+
+async function readFiles() {
+    let a = await fs.readFile('file1.txt', 'utf8');
+    let b = await fs.readFile('file2.txt', 'utf8');
+    console.log(a);
+    console.log(b);
+}
+readFiles();`,
+3: `Q1
+<html>
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"><\/script>
+</head>
+<body ng-app="" ng-init="games=['Cricket','Football','Hockey']">
+<button ng-click="show=true">Show Games</button>
+<p ng-repeat="g in games" ng-show="show" ng-bind="g"></p>
+</body>
+</html>
+
+Q2
+<html>
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"><\/script>
+</head>
+<body ng-app="" ng-init="companies=[
+{id:1,name:'TCS',workers:50},
+{id:2,name:'Infosys',workers:25},
+{id:3,name:'Wipro',workers:40}
+]">
+<p ng-repeat="c in companies" ng-if="c.workers>30">
+{{c.name}} - {{c.workers}}
+</p>
+</body>
+</html>`,
+4: `Q1
+<html>
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"><\/script>
+</head>
+<body ng-app="" ng-init="students=[
+{name:'Amit',age:21,city:'Nashik'},
+{name:'Rahul',age:22,city:'Pune'}
+]">
+<h3>Student Details</h3>
+<p ng-repeat="s in students">{{s.name}} - {{s.age}} - {{s.city}}</p>
+</body>
+</html>
+
+Q2
+const express = require('express');
+const app = express();
+app.use(express.json());
+app.use(express.urlencoded({extended:true}));
+app.post('/user', (req, res) => {
+    const {name, age} = req.body;
+    if (!name || !age)
+        return res.send("Invalid input");
+    res.send("Valid input");
+});
+app.listen(3000);`,
+5: `Q1
+<html>
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"><\/script>
+</head>
+<body ng-app="" ng-init="name=''">
+<h3>Enter Your Name</h3>
+<input type="text" ng-model="name">
+<p>Your Name: {{name}}</p>
+</body>
+</html>
+
+Q2
+const http = require('http');
+const server = http.createServer((req, res) => {
+    res.write("Welcome to Node.js Server");
+    res.end();
+});
+server.listen(3000, () => {
+    console.log("Server running on port 3000");
+});`,
+6: `Q1
+const express = require('express');
+const app = express();
+app.use(express.json());
+let products = [];
+app.post('/products', (req, res) => {
+    products.push(req.body);
+    res.send("Product added");
+});
+app.get('/products', (req, res) => {
+    res.json(products);
+});
+app.listen(3000);
+
+Q2
+<html>
+<body>
+<script>
+let companies = [
+    {id:1, name:"TCS", workers:50},
+    {id:2, name:"Infosys", workers:25},
+    {id:3, name:"Wipro", workers:40}
+];
+let result = companies.find(c => c.workers > 30);
+document.write(result.name);
+<\/script>
+</body>
+</html>`,
+9: `Q1
+<html>
+<body>
+<script>
+let companies = [
+    {id:1, name:"TCS", workers:50},
+    {id:2, name:"Infosys", workers:25},
+    {id:3, name:"Wipro", workers:40}
+];
+let result = companies.find(c => c.workers > 30);
+document.write(result.name);
+<\/script>
+</body>
+</html>
+
+Q2
+const express = require('express');
+const app = express();
+app.use(express.json());
+app.use(express.urlencoded({extended:true}));
+app.post('/products', (req, res) => {
+    const {name, price} = req.body;
+    if (!name || !price) {
+        return res.status(400).json({message:"Invalid input"});
+    }
+    res.json({message:"Product added successfully", name, price});
+});
+app.listen(3000, () => {
+    console.log("Server running");
+});`,
+10: `Q1
+const http = require('http');
+const server = http.createServer((req, res) => {
+    res.write("Welcome to Node.js Server");
+    res.end();
+});
+server.listen(3000, () => {
+    console.log("Server running on port 3000");
+});
+
+Q2
+const express = require('express');
+const app = express();
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.post('/users', (req, res) => {
+    const { name, email } = req.body;
+    if (!name || !email) {
+        return res.status(400).json({ message: "Invalid input" });
+    }
+    res.status(201).json({
+        message: "User created successfully",
+        name: name,
+        email: email
+    });
+});
+app.listen(3000);`,
+11: `Q1
+const express = require('express');
+const app = express();
+app.use(express.json());
+let movies = [];
+app.post('/movies', (req, res) => {
+    movies.push(req.body);
+    res.json({message: "Movie added successfully"});
+});
+app.listen(3000, () => {
+    console.log("Server running on port 3000");
+});
+
+Q2
+<html>
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"><\/script>
+</head>
+<body ng-app="" ng-init="students=[
+{name:'Amit',game:'Basketball'},
+{name:'Rahul',game:'Cricket'},
+{name:'Priya',game:'Basketball'}
+]">
+<h3>Basketball Players</h3>
+<p ng-repeat="s in students.filter(x => x.game=='Basketball').map(x => x.name)">
+{{s}}
+</p>
+</body>
+</html>`,
+12: `Q1
+<html>
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"><\/script>
+</head>
+<body ng-app="" ng-init="employees=[
+{name:'Amit', id:101, pin:422001, address:'Nashik'},
+{name:'Priya', id:102, pin:411001, address:'Pune'},
+{name:'Rahul', id:103, pin:400001, address:'Mumbai'}
+]">
+<h3>Employee Details</h3>
+<table border="1">
+<tr><th>Name</th><th>Employee ID</th><th>Pin Code</th><th>Address</th></tr>
+<tr ng-repeat="e in employees">
+<td>{{e.name}}</td><td>{{e.id}}</td><td>{{e.pin}}</td><td>{{e.address}}</td>
+</tr>
+</table>
+</body>
+</html>
+
+Q2
+const express = require('express');
+const app = express();
+app.use(express.json());
+let users = [];
+app.post('/users', (req, res) => {
+    users.push(req.body);
+    res.send("User created successfully");
+});
+app.listen(3000, () => {
+    console.log("Server running on port 3000");
+});`,
+15: `Q1
+<html>
+<body>
+<script>
+let employees = [
+    {id:1, name:"Amit", salary:20000},
+    {id:2, name:"Priya", salary:30000},
+    {id:3, name:"Rahul", salary:40000}
+];
+let emp = employees.find(e => e.salary > 25000);
+document.write(emp.name + " - " + emp.salary);
+<\/script>
+</body>
+</html>
+
+Q2
+<html>
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"><\/script>
+</head>
+<body ng-app="myApp" ng-controller="myCtrl">
+<h3>Students who got 85%</h3>
+<p ng-repeat="name in students">{{name}}</p>
+<script>
+var app = angular.module("myApp", []);
+app.controller("myCtrl", function($scope) {
+    let data = [
+        {name:"Amit", marks:85},
+        {name:"Priya", marks:90},
+        {name:"Rahul", marks:85}
+    ];
+    $scope.students = data.filter(function(s) {
+        return s.marks == 85;
+    }).map(function(s) {
+        return s.name;
+    });
+});
+<\/script>
+</body>
+</html>`
+};
+
+const grid = document.getElementById('buttons');
+Object.keys(codes).forEach(number => {
+    const button = document.createElement('button');
+    button.textContent = number;
+    button.addEventListener('click', async () => {
+        const status = document.getElementById('status');
+        try {
+            await navigator.clipboard.writeText(codes[number]);
+            status.textContent = 'Number ' + number + ': Q1 and Q2 copied!';
+        } catch (e) {
+            const area = document.createElement('textarea');
+            area.value = codes[number];
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand('copy');
+            area.remove();
+            status.textContent = 'Number ' + number + ': Q1 and Q2 copied!';
+        }
+    });
+    grid.appendChild(button);
+});
+</script>
+</body>
+</html>
